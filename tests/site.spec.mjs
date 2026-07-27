@@ -416,10 +416,9 @@ test("serves the working privacy notice with nine explicit publication blockers"
   for (const href of privacySourceUrls) {
     assert.equal(await page.locator(`a[href="${href}"]`).count(), 1);
   }
-  assert.equal(
-    await page.locator('a[href="index.html"]').innerText(),
-    "Wróć do strony głównej",
-  );
+  const backLink = page.getByRole("link", { name: "Wróć do strony głównej" });
+  assert.equal(await backLink.count(), 1);
+  assert.equal(await backLink.getAttribute("href"), "index.html");
   assert.equal(
     await page.locator('meta[name="robots"]').getAttribute("content"),
     "noindex, nofollow",
