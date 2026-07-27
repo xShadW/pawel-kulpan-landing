@@ -113,6 +113,81 @@ function initRevealObserver() {
   elements.forEach((element) => observer.observe(element));
 }
 
+function initPayoutCounters() {
+  const panel = document.querySelector("#dowod .evidence-panel");
+  const counters = [...(panel?.querySelectorAll("[data-payout-counter]") ?? [])];
+  if (!panel || counters.length === 0) return;
+
+  const formatter = new Intl.NumberFormat("pl-PL", { useGrouping: "always" });
+  const targets = counters.map((counter) =>
+    Number.parseInt(counter.dataset.target, 10),
+  );
+  const duration = 1200;
+  let frameId = 0;
+
+  const render = (progress) => {
+    counters.forEach((counter, index) => {
+      const value = Math.round(targets[index] * progress);
+      counter.textContent = `${formatter.format(value)} USD`;
+    });
+  };
+
+  const cancel = () => {
+    cancelAnimationFrame(frameId);
+    frameId = 0;
+  };
+
+  const showFinal = () => {
+    cancel();
+    render(1);
+  };
+
+  if (motionQuery.matches || !("IntersectionObserver" in window)) {
+    showFinal();
+    return;
+  }
+
+  const reset = () => {
+    cancel();
+    render(0);
+  };
+
+  const start = () => {
+    reset();
+    let startedAt = null;
+
+    const tick = (time) => {
+      startedAt ??= time;
+      const elapsed = Math.min((time - startedAt) / duration, 1);
+      const eased = 1 - (1 - elapsed) ** 3;
+      render(eased);
+
+      if (elapsed < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        frameId = 0;
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+  };
+
+  reset();
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+        start();
+      } else {
+        reset();
+      }
+    },
+    { threshold: [0, 0.25] },
+  );
+
+  observer.observe(panel);
+}
+
 function initSednoLoop() {
   const diagram = document.querySelector(".mechanism .loop-diagram");
   if (!diagram) return;
@@ -305,6 +380,7 @@ function init() {
   initHeader();
   initProofModal();
   initRevealObserver();
+  initPayoutCounters();
   initSednoLoop();
   syncReducedMotion();
 }
@@ -312,6 +388,7 @@ function init() {
 init();
 
 export {
+  initPayoutCounters,
   initSednoLoop,
   initProofModal,
   initRevealObserver,

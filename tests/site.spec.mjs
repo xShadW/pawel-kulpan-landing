@@ -449,6 +449,7 @@ test("links the landing to the working privacy notice and keeps the preview unin
 
 test("renders the semantic case study architecture and one certificate trigger", async (t) => {
   t.after(() => context.close());
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(baseUrl, { waitUntil: "networkidle" });
 
   const caseStudy = page.locator("#dowod");
