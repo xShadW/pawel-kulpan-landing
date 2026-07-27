@@ -446,9 +446,25 @@ test("renders the semantic case study architecture and one certificate trigger",
 
   const caseStudy = page.locator("#dowod");
   const grid = caseStudy.locator(".case-grid");
+  const directChildRoles = await grid.evaluate((node) =>
+    [...node.children].map((child) =>
+      ["case-art-card", "case-copy", "case-testimonial", "evidence-panel", "risk-note"]
+        .find((className) => child.classList.contains(className)),
+    ),
+  );
+  assert.deepEqual(directChildRoles, [
+    "case-art-card",
+    "case-copy",
+    "case-testimonial",
+    "evidence-panel",
+    "risk-note",
+  ]);
+  assert.equal(await grid.locator(":scope > .case-art-card").count(), 1);
   assert.equal(await grid.locator(":scope > .case-copy").count(), 1);
-  assert.equal(await grid.locator(":scope > .evidence-stack").count(), 1);
+  assert.equal(await grid.locator(":scope > .case-testimonial").count(), 1);
+  assert.equal(await grid.locator(":scope > .evidence-panel").count(), 1);
   assert.equal(await grid.locator(":scope > .risk-note").count(), 1);
+  assert.equal(await caseStudy.locator(".evidence-stack").count(), 0);
 
   const routes = caseStudy.locator("article.route-item");
   assert.equal(await routes.count(), 3);
@@ -458,15 +474,34 @@ test("renders the semantic case study architecture and one certificate trigger",
     assert.equal(await route.locator(":scope > .route-column").count(), 2);
   }
 
-  assert.deepEqual(
-    await caseStudy.locator(".payout-amount").allInnerTexts(),
-    ["$620", "$1,917", "$4,276"],
-  );
   assert.equal(await caseStudy.locator(".payout-card").count(), 3);
+  assert.deepEqual(
+    await caseStudy
+      .locator("[data-payout-counter]")
+      .evaluateAll((nodes) => nodes.map((node) => ({
+        target: node.getAttribute("data-target"),
+        hidden: node.getAttribute("aria-hidden"),
+        text: node.textContent.replace(/\s+/gu, " ").trim(),
+      }))),
+    [
+      { target: "620", hidden: "true", text: "620 USD" },
+      { target: "1917", hidden: "true", text: "1 917 USD" },
+      { target: "4276", hidden: "true", text: "4 276 USD" },
+    ],
+  );
+  assert.deepEqual(
+    (await caseStudy.locator(".payout-amount .sr-only").allInnerTexts()).map(normalizeText),
+    ["620 USD", "1 917 USD", "4 276 USD"],
+  );
+  assert.equal(await caseStudy.locator(".payout-card [aria-live]").count(), 0);
 
   const artCard = caseStudy.locator(".case-art-card");
   assert.equal(await artCard.locator("button").count(), 0);
   assert.equal(await artCard.locator("[data-modal-open]").count(), 0);
+  assert.equal(
+    await artCard.evaluate((node) => ["pointer", "zoom-in"].includes(getComputedStyle(node).cursor)),
+    false,
+  );
   assert.equal(
     await artCard.locator("img").getAttribute("src"),
     "assets/kamil-case-study.webp",
@@ -486,6 +521,23 @@ test("renders the semantic case study architecture and one certificate trigger",
     await modalOpeners.first().getAttribute("aria-label"),
     /certyfikat/i,
   );
+  assert.equal(
+    await modalOpeners.first().evaluate((node) => getComputedStyle(node).cursor),
+    "zoom-in",
+  );
+
+  const evidenceOrder = await caseStudy.locator(".evidence-panel").evaluate((panel) => {
+    const children = [...panel.children];
+    return {
+      payouts: children.indexOf(panel.querySelector(".payout-grid")),
+      summary: children.indexOf(panel.querySelector(".evidence-summary")),
+      certificates: children.indexOf(panel.querySelector(".certificate-zoom")),
+      caption: children.indexOf(panel.querySelector(".evidence-caption")),
+    };
+  });
+  assert.ok(evidenceOrder.payouts < evidenceOrder.summary);
+  assert.ok(evidenceOrder.summary < evidenceOrder.certificates);
+  assert.ok(evidenceOrder.certificates < evidenceOrder.caption);
 
   const certificateImage = modalOpeners.locator("img");
   assert.equal(await certificateImage.getAttribute("width"), "902");
@@ -538,8 +590,10 @@ test("case study follows the approved responsive grid contract", async (t) => {
           .filter(Boolean).length;
 
       return {
+        art: rect(".case-art-card"),
         copy: rect(".case-copy"),
-        evidence: rect(".evidence-stack"),
+        testimonial: rect(".case-testimonial"),
+        evidence: rect(".evidence-panel"),
         risk: rect(".risk-note"),
         routeColumns: columns(".route-item"),
         payoutColumns: columns(".payout-grid"),
@@ -550,12 +604,19 @@ test("case study follows the approved responsive grid contract", async (t) => {
     });
 
     if (width >= 1024) {
-      assert.ok(layout.copy.right < layout.evidence.left);
-      assert.ok(Math.abs(layout.copy.top - layout.evidence.top) <= 2);
-      assert.ok(layout.risk.top >= layout.copy.bottom);
+      assert.ok(layout.copy.right < layout.art.left);
+      assert.ok(layout.testimonial.right < layout.art.left);
+      assert.ok(layout.risk.right < layout.evidence.left);
+      assert.ok(Math.abs(layout.copy.top - layout.art.top) <= 2);
+      assert.ok(layout.testimonial.top >= layout.copy.bottom);
+      assert.ok(layout.testimonial.bottom <= layout.risk.top);
+      assert.ok(Math.abs(layout.risk.top - layout.evidence.top) <= 2);
+      assert.ok(layout.evidence.top >= layout.art.bottom);
       assert.equal(layout.routeColumns, 3);
     } else {
-      assert.ok(layout.copy.bottom <= layout.evidence.top);
+      assert.ok(layout.art.bottom <= layout.copy.top);
+      assert.ok(layout.copy.bottom <= layout.testimonial.top);
+      assert.ok(layout.testimonial.bottom <= layout.evidence.top);
       assert.ok(layout.evidence.bottom <= layout.risk.top);
     }
 
