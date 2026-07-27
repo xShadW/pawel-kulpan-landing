@@ -8,6 +8,27 @@ import { chromium } from "/Users/pawelkulpan/.cache/codex-runtimes/codex-primary
 
 const projectRoot = normalize(fileURLToPath(new URL("../", import.meta.url)));
 const tallyUrl = "https://tally.so/r/obv7zX";
+const psychotherapyBoundary =
+  "Ta współpraca nie jest psychoterapią i nie zastępuje pomocy psychologa, psychoterapeuty ani lekarza.";
+const privacyTodoItems = [
+  "TODO: ustalić i opisać podstawę prawną przetwarzania;",
+  "TODO: ustalić okres przechowywania danych lub kryteria jego ustalania;",
+  "TODO: wskazać dostawcę hostingu i dane techniczne przetwarzane przez hosting;",
+  "TODO: wskazać odbiorców lub kategorie odbiorców danych;",
+  "TODO: ustalić, czy występują transfery danych poza EOG, i opisać odpowiednie zabezpieczenia;",
+  "TODO: w pełni opisać prawa użytkownika oraz warunki korzystania z tych praw;",
+  "TODO: dodać informację o prawie wniesienia skargi do Prezesa UODO;",
+  "TODO: opisać dobrowolność podania danych i konsekwencje ich niepodania;",
+  "TODO: potwierdzić, czy występuje zautomatyzowane podejmowanie decyzji lub profilowanie.",
+];
+const privacySourceUrls = [
+  "https://tally.so/help/gdpr",
+  "https://tally.so/help/privacy-policy",
+  "https://tally.so/help/data-processing-agreement",
+  "https://developers.google.com/fonts/faq/privacy",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/art_13/oj",
+  "https://uodo.gov.pl/pl/138/155",
+];
 const typographyWidths = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -48,6 +69,14 @@ function assertClose(actual, expected, tolerance, label) {
     Math.abs(actual - expected) <= tolerance,
     `${label}: expected ${expected} ± ${tolerance}, received ${actual}`,
   );
+}
+
+function normalizeText(value) {
+  return value.replace(/\s+/gu, " ").trim();
+}
+
+async function textOf(selector) {
+  return normalizeText(await page.locator(selector).innerText());
 }
 
 before(async () => {
@@ -120,17 +149,93 @@ test("routes every visible call to action to Tally and never links Calendly", as
   assert.equal(await page.locator('a[href*="calendly.com"]').count(), 0);
 });
 
-test("publishes the approved transparent copy without inflating the claims", async (t) => {
+test("publishes the approved copy in each owning component without inflating claims", async (t) => {
   t.after(() => context.close());
   await page.goto(baseUrl, { waitUntil: "networkidle" });
+
+  assert.equal(
+    await textOf("#hero-title"),
+    "Masz strategię, ale w kluczowym momencie przestajesz się jej trzymać?",
+  );
+  assert.equal(
+    await textOf(".hero-lead"),
+    "Pomogę Ci rozpoznać moment, w którym emocje zaczynają przejmować decyzję. Zanim przesuniesz stop loss, zamkniesz poprawną pozycję za wcześnie, zwiększysz ryzyko albo wejdziesz w kolejną transakcję, żeby odrobić stratę.",
+  );
+  assert.deepEqual(
+    (await page.locator(".service-boundary p").allInnerTexts()).map(normalizeText),
+    [
+      "Od planu możesz odejść nie tylko po stracie. Czasami wystarczy seria wygranych, żebyś zaczął ryzykować więcej, łamać zasady, bo „teraz możesz”, albo oddawać wcześniej wypracowany wynik.",
+      "Nie uczę strategii i nie daję sygnałów. Pracuję z Tobą nad tym, żebyś wcześniej rozpoznawał moment odejścia od planu i częściej wykonywał proces, który sam ustaliłeś.",
+    ],
+  );
+  assert.equal(
+    await textOf(".hero .cta-microcopy"),
+    "Ankieta zajmuje około 3 minut. Podczas rozmowy najpierw sprawdzimy, czy problem rzeczywiście dotyczy egzekucji.",
+  );
+
+  const historyParagraphs = page.locator(".history-prose p");
+  assert.equal(
+    normalizeText(await historyParagraphs.first().innerText()),
+    "Sam uczyłem się tradingu i w wyniku własnych decyzji straciłem około 40 000 USD.",
+  );
+  assert.equal(
+    normalizeText(await historyParagraphs.last().innerText()),
+    "Od siedmiu lat konsekwentnie zgłębiam działanie umysłu, tożsamości i automatycznych schematów zachowania. Od osiemnastu miesięcy prowadzę indywidualne sesje, wykorzystując między innymi hipnozę. Mam za sobą ponad 80 spotkań z klientami.",
+  );
+  assert.equal(
+    await textOf(".honesty-panel h3"),
+    "Otwieram pilotaż pracy 1:1 z jasno określonym celem.",
+  );
+  assert.equal(
+    normalizeText(await page.locator(".honesty-panel > p").nth(1).innerText()),
+    "Do tej pory pracowałem bezpośrednio z jednym traderem. To jedyny udokumentowany przypadek, który dziś pokazuję na tej stronie.",
+  );
+  assert.match(
+    await textOf(".honesty-panel"),
+    /Stały pozostaje cel: rozpoznanie powtarzającego się schematu, obserwacja zachowania i coraz częstsze wykonywanie wcześniej ustalonych zasad\./,
+  );
+
+  assert.deepEqual(
+    (await page.locator(".pilot-intro p").allInnerTexts()).map(normalizeText),
+    [
+      "Każdy przypadek może wymagać innego sposobu pracy. Stałe pozostają jasne ramy, regularna obserwacja i uczciwa ocena tego, czy współpraca pomaga.",
+      "Pierwszy etap służy poznaniu Twojego schematu, ustaleniu sposobu obserwacji i dobraniu narzędzi do konkretnej sytuacji.",
+      "Częstotliwość spotkań, sposób raportowania oraz zakres kontaktu pomiędzy sesjami ustalimy indywidualnie.",
+      "Hipnoza może być jednym z wykorzystywanych narzędzi, ale nie jest obowiązkowa. Jeżeli uznamy, że może być pomocna, wcześniej omówimy jej cel i przebieg.",
+    ],
+  );
+  assert.equal(
+    await textOf(".pilot-parameters > div:nth-child(2) strong"),
+    "od 8 do 12 tygodni",
+  );
+  assert.equal(
+    await textOf(".next-step h3"),
+    "Najpierw sprawdzamy, czy problem rzeczywiście dotyczy egzekucji.",
+  );
+  assert.equal(
+    await textOf(".process-list li:nth-child(3) p"),
+    "Jeżeli obie strony widzą dopasowanie, omawiamy ramy, cenę i organizację współpracy.",
+  );
+
+  assert.equal(
+    await textOf(".final-cta h3"),
+    "Chcesz częściej wykonywać własny plan, także pod presją?",
+  );
+  assert.deepEqual(
+    (await page.locator(".final-cta-copy p").allInnerTexts()).map(normalizeText),
+    [
+      "Jeżeli masz strategię, ale po stracie, serii wygranych albo pod wpływem napięcia odchodzisz od własnych zasad, opisz swoją sytuację w krótkiej ankiecie.",
+      "Podczas rozmowy sprawdzimy, czy problem rzeczywiście dotyczy egzekucji, jaki wzorzec najczęściej się powtarza i czy pilotaż jest właściwym kolejnym krokiem.",
+      "Jeżeli uznamy, że ta forma pracy ma sens, omówimy zakres, cenę i organizację współpracy.",
+      "Jeżeli nie jestem odpowiednią osobą do pomocy, powiem Ci o tym wprost.",
+    ],
+  );
+  assert.equal(
+    await textOf(".final-cta .cta-microcopy"),
+    "Wypełnienie ankiety i rozmowa nie zobowiązują do rozpoczęcia współpracy.",
+  );
+
   const body = await page.locator("body").innerText();
-  assert.match(body, /emocje zaczynają przejmować decyzję/i);
-  assert.match(body, /serii wygranych/i);
-  assert.match(body, /nie traktuję (?:jednak )?własnych strat jako dowodu kompetencji/i);
-  assert.match(body, /jedyny przypadek, którym obecnie mogę się uczciwie posługiwać/i);
-  assert.match(body, /częstotliwość spotkań, sposób raportowania oraz narzędzia/i);
-  assert.match(body, /transakcje otwarte bez setupu/i);
-  assert.match(body, /treść rozmów traktuję jako poufną/i);
   assert.doesNotMatch(body, /gwarantuję|gwarancja zysku|sprawdzony na setkach/i);
 });
 
@@ -153,6 +258,14 @@ test("keeps the source Sedno geometry, data contract and six-step loop", async (
     .locator(".loop-connectors .conn-line")
     .evaluateAll((paths) => paths.map((path) => path.getAttribute("d")));
   assert.ok(connectorPaths.every(Boolean), "all six card-to-node connectors should be drawn");
+  assert.equal(
+    normalizeText(await mechanism.locator(".loop-intro").innerText()),
+    "Złamanie zasady jest często ostatnim etapem procesu, a nie jego początkiem.",
+  );
+  assert.equal(
+    normalizeText(await mechanism.locator('.loop-card[data-step="2"] p').innerText()),
+    "Może wzrosnąć napięcie w ciele, myśli przyspieszają, a potrzeba natychmiastowej decyzji staje się silniejsza.",
+  );
 });
 
 test("removes FAQ markup instead of leaving a hidden accordion", async (t) => {
@@ -177,7 +290,10 @@ test("uses Inter Tight and the quiet final CTA without long dashes", async (t) =
     await page.locator(".final-cta").evaluate((node) => getComputedStyle(node).backgroundColor),
     "rgba(0, 0, 0, 0)",
   );
-  assert.equal(await page.locator(".final-cta h3").innerText(), "Chcesz przegadać swój temat?");
+  assert.equal(
+    await page.locator(".final-cta h3").innerText(),
+    "Chcesz częściej wykonywać własny plan, także pod presją?",
+  );
 });
 
 test("preserves the independent SVG typography contract", async (t) => {
@@ -213,14 +329,116 @@ test("never synthesizes an unloaded Inter weight above 600", async (t) => {
   assert.deepEqual(syntheticWeights, []);
 });
 
-test("publishes the updated Kamil facts and exactly two five-person limits", async (t) => {
+test("publishes the approved Kamil facts, testimonial and consent", async (t) => {
   t.after(() => context.close());
   await page.goto(baseUrl, { waitUntil: "networkidle" });
-  const body = await page.locator("body").innerText();
-  assert.match(body, /spalił 15 kont fundowanych pod rząd/i);
-  assert.match(body, /pierwsze wypłaty z rynku/i);
-  assert.match(body, /łączy trading z pracą na etacie/i);
-  assert.equal((body.match(/5 osób/gi) ?? []).length, 2);
+  const caseStudy = page.locator("#dowod");
+
+  assert.equal(
+    await textOf('.desktop-nav a[href="#dowod"]'),
+    "Historia Kamila",
+  );
+  assert.equal(
+    await textOf("#case-title"),
+    "Po 15 spalonych kontach fundowanych Kamil zlecił swoje pierwsze trzy wypłaty.",
+  );
+  assert.equal(
+    await textOf(".case-subtitle"),
+    "W ciągu trzech miesięcy Kamil zlecił wypłaty na łączną kwotę 6 813 USD.",
+  );
+  assert.equal(
+    normalizeText(await caseStudy.locator(".route-item").first().locator(".route-column").first().innerText()),
+    "Kamil łączy trading z pracą na etacie. Miał własną strategię i potrafił czytać rynek, ale pod wpływem FOMO i presji regularnie odchodził od wcześniej ustalonych zasad.",
+  );
+  assert.equal(
+    normalizeText(await caseStudy.locator(".route-item").first().locator(".route-column").nth(1).innerText()),
+    "Przed rozpoczęciem naszej pracy spalił 15 kont fundowanych pod rząd. Problem nie sprowadzał się wyłącznie do braku wiedzy o rynku. Pojawiał się wtedy, gdy emocje zaczynały wpływać na wykonanie planu.",
+  );
+  assert.match(await caseStudy.innerText(), /dwóch kont fundowanych 50k/);
+  assert.doesNotMatch(await caseStudy.innerText(), /jednego konta fundowanego 50k/);
+  assert.match(await caseStudy.innerText(), /Łączna kwota wypłat wyniosła 6 813 USD\./);
+  assert.match(
+    await textOf(".result-copy"),
+    /Ten przypadek nie dowodzi, że praca nad egzekucją gwarantuje zysk\. Pokazuje jednak/,
+  );
+
+  const testimonial = caseStudy.locator(".case-testimonial");
+  assert.equal(await testimonial.count(), 1);
+  assert.match(
+    normalizeText(await testimonial.innerText()),
+    /Stary, powiem Ci, że praca stricte z tymi technikami robi grubą robotę\./,
+  );
+  assert.match(
+    normalizeText(await testimonial.innerText()),
+    /Wielkie pozdro, Pablito\.” Kamil Trader, łączy trading z pracą na etacie Opinia opublikowana za zgodą Kamila\./,
+  );
+});
+
+test("owns each five-person limit in its intended component", async (t) => {
+  t.after(() => context.close());
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.equal(
+    await textOf(".pilot-parameters > div:first-child strong"),
+    "5 osób",
+  );
+  assert.equal(
+    await textOf(".final-cta .cta-pill"),
+    "PIERWSZY PILOTAŻ · MAKSYMALNIE 5 OSÓB",
+  );
+});
+
+test("publishes the psychotherapy boundary once under confidentiality and once in the footer", async (t) => {
+  t.after(() => context.close());
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.equal(
+    await page.locator(".confidentiality p").filter({ hasText: psychotherapyBoundary }).count(),
+    1,
+  );
+  assert.equal(
+    await page.locator(".site-footer p").filter({ hasText: psychotherapyBoundary }).count(),
+    1,
+  );
+});
+
+test("serves the working privacy notice with nine explicit publication blockers", async (t) => {
+  t.after(() => context.close());
+  const response = await page.goto(`${baseUrl}/privacy.html`, { waitUntil: "networkidle" });
+  assert.equal(response.status(), 200, "privacy.html should be served");
+  assert.equal(await page.locator("h1").innerText(), "Robocza informacja o prywatności");
+  assert.equal(
+    await textOf(".privacy-status"),
+    "Status: dokument roboczy. Nie realizuje jeszcze pełnego obowiązku informacyjnego z art. 13 RODO i nie może być podstawą uznania strony za gotową do publicznego uruchomienia.",
+  );
+  assert.deepEqual(
+    (await page.locator(".privacy-todo-list li").allInnerTexts()).map(normalizeText),
+    privacyTodoItems,
+  );
+  for (const href of privacySourceUrls) {
+    assert.equal(await page.locator(`a[href="${href}"]`).count(), 1);
+  }
+  assert.equal(
+    await page.locator('a[href="index.html"]').innerText(),
+    "Wróć do strony głównej",
+  );
+  assert.equal(
+    await page.locator('meta[name="robots"]').getAttribute("content"),
+    "noindex, nofollow",
+  );
+  assert.equal(/[—–]/u.test(await page.locator("html").innerText()), false);
+  assert.deepEqual(consoleErrors, []);
+});
+
+test("links the landing to the working privacy notice and keeps the preview unindexed", async (t) => {
+  t.after(() => context.close());
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.equal(
+    await page.locator('.footer-contact a[href="privacy.html"]').innerText(),
+    "Polityka prywatności",
+  );
+  assert.equal(
+    await page.locator('meta[name="robots"]').getAttribute("content"),
+    "noindex, nofollow",
+  );
 });
 
 test("renders the semantic case study architecture and one certificate trigger", async (t) => {
