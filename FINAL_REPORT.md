@@ -1,5 +1,60 @@
 # Raport finalny — Landing Pawła Kulpana
 
+## Najnowszy wynik: pełna korekta copy, mobile, privacy i liczników
+
+**Status: Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.**
+
+Lokalny release candidate jest technicznie GREEN. GitHub Pages i informacja w formularzu Tally są kolejnym etapem publikacyjnym. Dziewięć jawnych braków obowiązku informacyjnego pozostaje blokadą produkcyjnego startu.
+
+### Wynik techniczny
+
+- Testy automatyczne: **35/35 PASS**, 0 fail.
+- JavaScript: poprawna składnia.
+- Poziomy overflow: **0 px** na 320, 375, 390, 430, 768, 1024, 1280 i 1440 px.
+- Konsola: **0 błędów**.
+- Testy sekcji Kamila: 1055, 1024, 980, 768, 430, 390 i 320 px.
+- Aktywne `index.html` i `privacy.html`: 0 znaków em dash i en dash.
+- Stare formaty `$620`, `$1,917`, `$4,276`: 0.
+- Nieprawidłowe sformułowanie o jednym koncie 50k: 0.
+- Widoczne TODO prywatności: dokładnie **9**.
+
+### Wdrożony zakres
+
+- Zatwierdzone copy hero, historii Pawła, Sedna, historii Kamila, pilotażu, następnego kroku i końcowego CTA.
+- Dwa niezależne testy komponentów z limitem `5 osób`.
+- Opinia Kamila wraz z informacją o zgodzie.
+- Mobile-first DOM sekcji Kamila: grafika, historia, opinia, panel wypłat z certyfikatami, nota ryzyka.
+- Desktop od 1024 px: `copy | art`, `testimonial | art`, `risk | evidence`.
+- Statyczna grafika case study i dokładnie jeden trigger modala na certyfikatach.
+- Trzy kwoty animowane przy każdym wejściu `.evidence-panel` do viewportu.
+- Reset kwot po wyjściu oraz finalne statyczne wartości przy reduced motion.
+- `privacy.html` ze względnym linkiem ze stopki, statusem roboczym, Tally DPA i dziewięcioma blokadami przed publicznym startem.
+- Dwa wystąpienia granicy: współpraca nie jest psychoterapią.
+- `noindex, nofollow` na obu stronach podglądu.
+
+### Materiały odbiorowe
+
+- `reports/screenshots/case-study-1055.png`: 1007 × 2623 px.
+- `reports/screenshots/mobile-390.png`: 390 × 14513 px.
+- `reports/screenshots/privacy-390.png`: 390 × 3464 px.
+- `reports/screenshots/privacy-1280.png`: 1280 × 2836 px.
+- Kopia bezpieczeństwa: `archive/pre-copy-counter-2026-07-27/`.
+- Lokalna historia Git zaczyna się od commita bazowego `394dad1`.
+- Najnowszy commit funkcjonalny: `f8bae1c`.
+
+### Świadoma konsekwencja układu
+
+Kadr 1055 px realizuje zatwierdzone `grid-template-areas`. Ponieważ historia i pełna opinia zajmują dwa długie rzędy lewej kolumny, pod niższą grafiką w prawej kolumnie pozostaje duża strefa oddechu przed panelem dowodów. Nie użyto ujemnych marginesów, pozycjonowania absolutnego ani niezatwierdzonej zmiany architektury.
+
+### Bramka produkcyjna
+
+Strony nie wolno opisywać jako gotowej produkcyjnie, dopóki:
+
+1. dziewięć TODO w `privacy.html` nie zostanie uzupełnionych i zweryfikowanych;
+2. pełna treść obowiązku informacyjnego z art. 13 RODO nie zostanie sprawdzona prawnie;
+3. informacja o celu przetwarzania i działający link nie zostaną potwierdzone w formularzu Tally;
+4. `noindex, nofollow` nie zostanie świadomie usunięte po zatwierdzeniu.
+
 ## Najnowszy wynik — sekcja case study
 
 Sekcja `#dowod` została przebudowana zgodnie z referencją `SEKCJA CASE STUDY.png`. Układ zachowuje logiczny DOM, jednoznaczny breakpoint 1024/1023, pełnowymiarowe dowody i tylko jeden dostępny trigger modala.

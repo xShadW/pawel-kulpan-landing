@@ -184,3 +184,72 @@ Ograniczyć dekoracje i zachować duże strefy oddechu. Czerwone światło ma po
 - Sprawdzone szerokości case study: 1055, 1024, 980, 768, 430, 390 i 320 px; dodatkowy globalny kontrakt obejmuje 375, 1280 i 1440 px.
 - Poziomy overflow: 0 px; konsola: 0 błędów.
 - Folder nie jest repozytorium Git, dlatego nie utworzono commita ani PR-a.
+
+## Pełna korekta copy, mobile, privacy i liczników 2026-07-27
+
+### Stan bazowy i kopia bezpieczeństwa
+
+- Przed pierwszą zmianą aktywnych plików potwierdzono baseline: 29/29 testów PASS oraz poprawną składnię `assets/app.js`.
+- Kopia powstała w `archive/pre-copy-counter-2026-07-27/`.
+- Hashe źródeł i kopii były zgodne:
+  - `index.html`: `bce4df009735b7b938dd6598e111d99a273d6082`;
+  - `assets/styles.css`: `1fae02953cfcf570012ab63f0132625474b4f735`;
+  - `assets/app.js`: `992bc7496ce6b4d0b59fa7c1afc7d6f53c4e46cc`;
+  - `tests/site.spec.mjs`: `4bb41d84ffe0c248a73b269fee24de70e1a9812e`;
+  - `scripts/capture.mjs`: `9cdde512889f562efe23eb394e98873a5bd42c07`.
+- Zainicjalizowano lokalne repozytorium Git na gałęzi `main`. Commit bazowy: `394dad1`.
+- Katalogi robocze, materiały źródłowe, backupy, screenshoty i raporty Lighthouse są wyłączone z publicznego repo przez `.gitignore`.
+
+### TDD
+
+- RED copy/privacy: stare H1 i CTA, stara etykieta nawigacji, brak opinii Kamila, brak dwóch granic psychoterapii, brak `privacy.html`, linku w stopce i `noindex`.
+- GREEN copy/privacy: 33/33 testów PASS. Commit: `5c0390e`.
+- RED architektury Kamila: stary wrapper `.evidence-stack`, niewłaściwa kolejność bezpośrednich dzieci, brak dostępnego kontraktu kwot i zła geometria mobile-first.
+- GREEN architektury Kamila: 33/33 testów PASS na szerokościach 1055, 1024, 980, 768, 430, 390 i 320 px. Commit: `bd66a0d`.
+- RED licznika: normal motion pozostawiał finalne wartości poza viewportem i nie wykonywał resetu ani ponownej animacji.
+- GREEN licznika: realny scroll potwierdził zero, wartość pośrednią, finał, reset i ponowne odtworzenie; reduced motion pozostał statyczny. Commit: `f8bae1c`.
+- Finalna macierz lokalna: 35/35 PASS, 0 fail, 0 overflow, 0 błędów konsoli.
+
+### Copy i historia Kamila
+
+- Wdrożono zatwierdzone copy hero, historii Pawła, dwóch elementów Sedna, pilotażu, następnego kroku i końcowego CTA.
+- Globalny test liczby wystąpień `5 osób` zastąpiono testami komponentu parametrów pilotażu i kapsuły końcowego CTA.
+- Sekcja Kamila ma mobilny DOM: `.case-art-card`, `.case-copy`, `.case-testimonial`, `.evidence-panel`, `.risk-note`.
+- Od 1024 px obowiązują obszary `copy | art`, `testimonial | art`, `risk | evidence`.
+- Grafika case study pozostaje statyczna. Certyfikaty są jedynym triggerem modala, z `cursor: zoom-in`, opisowym `aria-label`, focusem i powrotem focusu po Escape.
+- Opinia Kamila jest opublikowana z jawną informacją o zgodzie.
+- Cała sekcja mówi o dwóch kontach fundowanych 50k.
+
+### Liczniki wypłat
+
+- Animowane są wyłącznie trzy karty: `620 USD`, `1 917 USD`, `4 276 USD`.
+- `initPayoutCounters()` obserwuje `.evidence-panel` przy progu 25%.
+- Każde wejście uruchamia animację 1200 ms od zera; zejście poniżej progu anuluje klatkę i resetuje wartości.
+- Formatowanie używa `Intl.NumberFormat("pl-PL", { useGrouping: "always" })`.
+- Dla czytników ekranu pozostają statyczne finalne wartości `.sr-only`; warstwa animowana ma `aria-hidden="true"` i nie używa `aria-live`.
+- Reduced motion i brak IntersectionObserver pokazują wartości finalne bez resetu.
+- Aktualny SHA-1 `assets/app.js`: `d8deac0fd5313ff2e5ba1ffeb629b13d7da830a9`.
+
+### Robocza informacja o prywatności
+
+- Powstały `privacy.html` i `assets/privacy.css`.
+- Stopka prowadzi względnym linkiem `privacy.html`.
+- `index.html` i `privacy.html` mają `noindex, nofollow`.
+- Dokument ma widoczny status roboczy, datę, potwierdzony opis Tally i Google Fonts oraz linki do Tally GDPR, Privacy Notice, DPA, Google Fonts FAQ, art. 13 RODO i UODO.
+- Widocznych jest dokładnie dziewięć zatwierdzonych TODO. Są one blokadą gotowości produkcyjnej, nie błędem technicznym testu.
+- Informacja o celu i absolutny link do privacy w formularzu Tally pozostają zadaniem zewnętrznym po uruchomieniu GitHub Pages.
+
+### Kontrola wizualna
+
+- `reports/screenshots/case-study-1055.png`: 1007 × 2623 px.
+- `reports/screenshots/mobile-390.png`: 390 × 14513 px.
+- `reports/screenshots/privacy-390.png`: 390 × 3464 px.
+- `reports/screenshots/privacy-1280.png`: 1280 × 2836 px.
+- Privacy jest czytelna w obu szerokościach, a mobile nie ma poziomego overflow.
+- Kadr 1055 px realizuje zatwierdzony kontrakt obszarów. Długi copy i opinia w dwóch lewych rzędach powodują duży odstęp pod grafiką w prawej kolumnie. Nie zastosowano ujemnych marginesów, pozycjonowania absolutnego ani zmiany zatwierdzonego `grid-template-areas`.
+
+### Stan publikacji
+
+- Lokalna implementacja jest technicznie GREEN.
+- Utworzenie `xShadW/pawel-kulpan-landing`, push `main`, GitHub Pages i aktualizacja Tally są następnym, zewnętrznym etapem.
+- Status: `Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.`

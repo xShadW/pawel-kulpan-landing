@@ -7,17 +7,18 @@ Ten dokument jest warstwą pogłębioną. Nowy Codex najpierw czyta w całości 
 
 ## Stan projektu
 
-Aktywna wersja to statyczny, pięciosekcyjny landing bez frameworka. Ostatnia korekta chirurgicznie przebudowała sekcję `#dowod` według referencji PNG, zachowując pozostałe sekcje i JavaScript aplikacji.
+Aktywna wersja to statyczny, pięciosekcyjny landing bez frameworka. Ostatnia korekta wdrożyła zatwierdzone copy, mobile-first historię Kamila, opinię, liczniki wypłat i roboczą informację o prywatności. Lokalna implementacja jest GREEN, a publikacja GitHub Pages i aktualizacja Tally pozostają kolejnym etapem.
 
 Ostatni zweryfikowany kontrakt:
 
-- `npm test`: 29/29 PASS;
+- `npm test`: 35/35 PASS;
 - szerokości testowe: 320, 375, 390, 430, 768, 1024, 1280 i 1440 px;
 - poziomy overflow: 0 px na każdej szerokości;
 - błędy konsoli: 0;
 - elementy używające Inter powyżej wagi 600: 0;
 - pięć sekcji głównych, jeden H1, stopka i modal dowodów;
-- case study: trzy semantyczne obszary, układ 1024/1023 i dokładnie jeden trigger modala na certyfikatach;
+- historia Kamila: pięć semantycznych obszarów, układ 1024/1023, opinia, trzy liczniki i dokładnie jeden trigger modala na certyfikatach;
+- `privacy.html`: dokument roboczy, dziewięć TODO, Tally DPA i `noindex, nofollow`;
 - brak FAQ, brak bezpośredniego linku do Calendly, wszystkie widoczne CTA do Tally;
 - zachowany kontrakt HTML/SVG/animacji Sedna.
 
@@ -34,8 +35,10 @@ Ostatni zweryfikowany kontrakt:
 | Plik | Odpowiedzialność |
 |---|---|
 | `index.html` | Publikowana treść, semantyczna struktura, linki, media, SVG Sedna, modal |
+| `privacy.html` | Robocza informacja o prywatności i jawna bramka produkcyjna |
 | `assets/styles.css` | Aktywny design system, layout, typografia, breakpointy, Sedno i reduced motion |
-| `assets/app.js` | Sticky header, modal, reveal, geometria i animacja Sedna, synchronizacja reduced motion |
+| `assets/privacy.css` | Samodzielny, lekki layout strony prywatności |
+| `assets/app.js` | Sticky header, modal, reveal, liczniki wypłat, geometria i animacja Sedna, synchronizacja reduced motion |
 | `tests/site.spec.mjs` | Wykonywalny kontrakt treści, interakcji, typografii, responsywności i konsoli |
 | `package.json` | Komendy testów, screenshotów i Lighthouse |
 
@@ -62,6 +65,7 @@ Ostatni zweryfikowany kontrakt:
 | `docs/superpowers/specs/2026-07-27-surgical-copy-cleanup-design.md` | Zatwierdzona korekta copy, FAQ, limitu i CTA |
 | `docs/superpowers/specs/2026-07-27-typography-system-correction-design.md` | Zatwierdzony centralny system typografii |
 | `docs/superpowers/specs/2026-07-27-case-study-png-rebuild-design.md` | Zatwierdzona architektura i kontrakt przebudowy case study |
+| `docs/superpowers/specs/2026-07-27-full-copy-mobile-privacy-payout-counter-design.md` | Najnowszy kontrakt copy, mobile, privacy, licznika i publikacji |
 | `docs/superpowers/specs/2026-07-27-token-efficient-codex-handoff-design.md` | Kontrakt tego handoffu |
 
 Priorytet przy konflikcie:
@@ -82,7 +86,7 @@ Nie używaj `strona-pawel-kulpan-v2-kopia.html`, `archive/` ani `ZDJĘCIA : FIL
 1. **01 / Decyzja** — `section#decyzja.hero`: hero, granice usługi, główne CTA, portret i trzy fakty wiarygodności.
 2. **02 / Historia** — `section#historia.history`: osobista historia Pawła, uczciwe ograniczenie dowodowe i status pilotażu.
 3. **03 / Pętla** — `section.block.mechanism` z `h2#petla`: wyjaśnienie mechanizmu, sześć kart, SVG, film i dynamiczna animacja.
-4. **04 / Dowód** — `section#dowod.case-study`: `.case-grid` z bezpośrednimi obszarami `.case-copy`, `.evidence-stack` i `.risk-note`; certyfikaty są dowodem głównym, a grafika case study pozostaje statyczna.
+4. **04 / Historia Kamila** — `section#dowod.case-study`: `.case-grid` z bezpośrednią kolejnością `.case-art-card`, `.case-copy`, `.case-testimonial`, `.evidence-panel`, `.risk-note`; certyfikaty są dowodem głównym, a grafika case study pozostaje statyczna.
 5. **05 / Pilotaż** — `section#pilotaz.pilot`: parametry, obserwowalne zachowania, poufność, trzy kroki kwalifikacji i spokojne końcowe CTA.
 
 Po `main` znajdują się:
@@ -136,10 +140,10 @@ Dozwolone fakty:
 - Przed współpracą spalił 15 kont fundowanych pod rząd.
 - Strategia Kamila nie była zmieniana.
 - Praca dotyczyła momentu odejścia od planu, FOMO oraz oceny pojedynczych zysków i strat.
-- W ciągu trzech miesięcy zlecił trzy pierwsze wypłaty z rynku.
-- Łączna wartość wypłat przekroczyła 25 000 zł.
-- Wynik został osiągnięty na fundowanym koncie 50k.
+- W ciągu trzech miesięcy zlecił trzy pierwsze wypłaty z dwóch kont fundowanych 50k.
+- Łączna kwota wypłat wyniosła 6 813 USD i po przeliczeniu przekroczyła 25 000 zł.
 - Jest to indywidualny rezultat jednej osoby, nie obietnica wyniku.
+- Opinia Kamila jest opublikowana z jawną informacją o zgodzie.
 
 Hierarchia dowodu:
 
@@ -148,23 +152,24 @@ Hierarchia dowodu:
 3. rezultat;
 4. zastrzeżenie.
 
-`assets/kamil-certyfikaty.webp` jest głównym dowodem. `assets/kamil-case-study.webp` jest materiałem dodatkowym. Nie dodawaj cytatu Kamila ani związku przyczynowego sugerującego, że wynik wynikał wyłącznie z pracy mentalnej.
+`assets/kamil-certyfikaty.webp` jest głównym dowodem. `assets/kamil-case-study.webp` jest materiałem dodatkowym. Nie rozszerzaj opublikowanego cytatu ani nie dodawaj związku przyczynowego sugerującego, że wynik wynikał wyłącznie z pracy mentalnej.
 
 Kontrakt architektury i interakcji:
 
-- od 1024 px `.case-grid` używa obszarów `copy | evidence` i `risk | evidence`;
-- do 1023 px kolejność wynosi `copy → evidence → risk`;
+- od 1024 px `.case-grid` używa obszarów `copy | art`, `testimonial | art`, `risk | evidence`;
+- do 1023 px kolejność wynosi `art → copy → testimonial → evidence → risk`;
 - trzy `.route-item` są poziomymi rzędami po trzy kolumny i przechodzą do jednej kolumny poniżej 700 px;
-- `.risk-note` jest trzecim bezpośrednim elementem `.case-grid`, bez absolutnego pozycjonowania;
+- `.risk-note` jest piątym i ostatnim bezpośrednim elementem `.case-grid`, bez absolutnego pozycjonowania;
 - `.case-art-card` nie jest przyciskiem i nie ma `data-modal-open`;
 - `.certificate-zoom` jest jedynym triggerem modala, ma `cursor: zoom-in`, `aria-label` i widoczny focus;
 - artefakt wizualny: `reports/screenshots/case-study-1055.png`.
 
-### Braki, które mają pozostać niewyrenderowane
+### Bramka prywatności i pilności
 
-- Brak prawdziwego cytatu Kamila: komponent cytatu nie jest publikowany.
-- Brak potwierdzonego URL polityki prywatności: link nie jest publikowany.
-- Brak danych o zajętych miejscach: nie dodawaj licznika ani sztucznej pilności.
+- Cytat Kamila i informacja o zgodzie są opublikowane. Nie modyfikuj ich bez nowej autoryzacji.
+- Stopka prowadzi względnym linkiem `privacy.html`.
+- `privacy.html` jest dokumentem roboczym z dokładnie dziewięcioma TODO i nie realizuje jeszcze pełnego obowiązku z art. 13 RODO.
+- Nie dodawaj danych o zajętych miejscach ani sztucznej pilności.
 
 ### Limit pięciu osób
 
@@ -309,7 +314,7 @@ Szerokości kontraktowe testów:
 
 Ważne przejścia:
 
-- od 1024 px case study ma dwie kolumny około 41% / 55%; do 1023 px zachowuje kolejność `copy → evidence → risk`;
+- od 1024 px case study ma dwie kolumny około 41% / 55%; do 1023 px zachowuje kolejność `art → copy → testimonial → evidence → risk`;
 - poniżej 700 px każdy etap case study przechodzi do jednej kolumny;
 - do 920 px hero zmienia kolejność na portret → copy, znika nawigacja desktopowa, historia i pilot przechodzą do jednej kolumny;
 - do 767 px body ma 16 px, H1 38 px, H2 30 px, etykiety 11 px, przyciski zajmują pełną szerokość;
@@ -322,17 +327,18 @@ Przy zmianie layoutu kontroluj realny browser, nie tylko reguły media query.
 
 ## JavaScript i interakcje
 
-`assets/app.js` ma pięć aktywnych odpowiedzialności:
+`assets/app.js` ma sześć aktywnych odpowiedzialności:
 
 1. `initHeader()` — dodaje `is-scrolled` po przewinięciu ponad 10 px.
 2. `initProofModal()` — otwiera dowód, podmienia obraz i podpis, zamyka przyciskiem, tłem lub Escape, utrzymuje focus trap i zwraca focus do otwierającego elementu.
 3. `initRevealObserver()` — ujawnia `.reveal` przez IntersectionObserver albo natychmiast przy reduced motion i bez obsługi obserwera.
-4. `initSednoLoop()` — tworzy łączniki, przelicza geometrię i steruje żywą animacją diagramu.
-5. `syncReducedMotion()` — zatrzymuje lub wznawia film Sedna zgodnie z preferencją systemową.
+4. `initPayoutCounters()` — animuje trzy kwoty przez 1200 ms przy każdym wejściu panelu, resetuje je po wyjściu i respektuje reduced motion.
+5. `initSednoLoop()` — tworzy łączniki, przelicza geometrię i steruje żywą animacją diagramu.
+6. `syncReducedMotion()` — zatrzymuje lub wznawia film Sedna zgodnie z preferencją systemową.
 
 FAQ nie istnieje. Nie dodawaj ponownie jego inicjalizacji, eksportu ani selektorów.
 
-W `#dowod` modal ma dokładnie jeden opener: `.certificate-zoom`. `assets/app.js` nie był zmieniany podczas przebudowy case study; jego SHA-256 pozostał `f70e46c2bf59b4e418a3525feb7e2c8b2edb823fe288a509aa50eee98869e70e`.
+W `#dowod` modal ma dokładnie jeden opener: `.certificate-zoom`. Aktualny SHA-1 `assets/app.js`: `d8deac0fd5313ff2e5ba1ffeb629b13d7da830a9`.
 
 Jeśli funkcja jest usuwana, usuń również wyłączne dla niej selektory CSS, markup i testy. Jeśli zmieniasz modal, zachowaj obsługę klawiatury, focus trap, `aria-hidden`, `hidden` i przywracanie focusu.
 
@@ -379,17 +385,25 @@ Nie zastępuj zoptymalizowanych plików materiałami z `assets/originals/` lub `
 - Grafika case study jest statyczna, a certyfikaty są jedynym dostępnym triggerem modala.
 - Odbiór: 29/29 testów, zero overflow i błędów konsoli oraz screenshot `reports/screenshots/case-study-1055.png`.
 
+### Pełna korekta copy, mobile, privacy i liczników
+
+- Wdrożono zatwierdzone copy, opinię Kamila, dwa ostrzeżenia o psychoterapii i względny link privacy.
+- Mobile-first DOM ma pięć bezpośrednich elementów, a desktop zachowuje zatwierdzone obszary od 1024 px.
+- Trzy kwoty resetują się i odtwarzają przy realnym scrollu; reduced motion pokazuje finał.
+- `privacy.html` ma status roboczy, sześć źródeł i dziewięć jawnych TODO.
+- Odbiór lokalny: 35/35 testów, zero overflow i błędów konsoli oraz cztery aktualne screenshoty odbiorowe.
+
 Pełna historia: `WORKLOG.md`.
 
 ## Aktualne ryzyka i nierozstrzygnięte kwestie
 
 1. **Mobile Lighthouse Performance:** zapisany spadek z 97 do 76 nie był kontrolowanym testem A/B. Przed wnioskiem o regresji trzeba wykonać powtarzalny pomiar w tych samych warunkach.
 2. **Jeden case study:** dowód pozostaje ograniczony do Kamila. Nie wolno generalizować rezultatu.
-3. **Brak cytatu:** nie publikować cytatu Kamila bez potwierdzonej, autoryzowanej treści.
-4. **Brak polityki prywatności:** nie dodawać pustego, przykładowego ani zmyślonego URL.
+3. **Prywatność:** dokument jest roboczy. Dziewięć TODO, weryfikacja prawna i informacja w Tally blokują produkcyjny start.
+4. **Układ 1055 px:** zatwierdzone obszary grida pozostawiają dużą strefę pod grafiką, gdy długa historia i opinia zajmują dwa lewe rzędy. Nie maskuj tego pozycjonowaniem absolutnym.
 5. **Cena pilotażu:** aktywne copy mówi, że współpraca jest płatna, a cena i warunki są omawiane podczas rozmowy. Nie dopisuj kwoty bez decyzji Pawła.
 6. **Zależność fontów od sieci:** aktywna strona ładuje Inter Tight i Inter z Google Fonts. Lokalne pliki fontów znajdują się w `assets/`, ale nie są aktywnym źródłem fontów.
-7. **Brak Git:** folder nie jest repozytorium Git. Nie obiecuj commita, brancha ani PR-a bez wcześniejszego utworzenia lub wskazania repozytorium.
+7. **Publikacja:** lokalne Git istnieje na `main`; repo GitHub, Pages i zmiana Tally muszą zostać zweryfikowane oddzielnie.
 
 ## Procedura zmian copy
 
@@ -469,10 +483,10 @@ Akceptacja wymaga proporcjonalnego zestawu warstw:
 
 `tests/site.spec.mjs` zawiera:
 
-- 13 testów struktury, prawdy, Sedna, usunięcia FAQ, fontów, case study, modala, responsywnego kontraktu case study i reduced motion;
+- 19 testów struktury, copy, privacy, Sedna, fontów, historii Kamila, modala, responsywności, liczników i reduced motion;
 - 8 testów computed typography;
 - 8 testów poziomego overflow i konsoli;
-- razem 29 testów.
+- razem 35 testów.
 
 Nie deklaruj ukończenia tylko na podstawie screenshotu albo pojedynczego wyniku Lighthouse.
 

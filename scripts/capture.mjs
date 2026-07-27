@@ -10,6 +10,10 @@ const targets = [
   { width: 1024, height: 900, name: "desktop-1024.png" },
   { width: 1440, height: 1000, name: "desktop-1440.png" },
 ];
+const privacyTargets = [
+  { width: 390, height: 844, name: "privacy-390.png" },
+  { width: 1280, height: 900, name: "privacy-1280.png" },
+];
 
 await mkdir(outputDirectory, { recursive: true });
 
@@ -25,6 +29,21 @@ for (const target of targets) {
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:8000/", { waitUntil: "networkidle" });
+  await page.screenshot({
+    fullPage: true,
+    path: fileURLToPath(new URL(target.name, outputDirectory)),
+  });
+  await context.close();
+}
+
+for (const target of privacyTargets) {
+  const context = await browser.newContext({
+    viewport: { width: target.width, height: target.height },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:8000/privacy.html", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     fullPage: true,
     path: fileURLToPath(new URL(target.name, outputDirectory)),

@@ -13,12 +13,16 @@ Pracuj w tym folderze. Nie używaj plików z `archive/` ani `strona-pawel-kulpan
 ## Aktualny stan
 
 - Aktywny kierunek: `Decision Dossier`, ciemny pięciosekcyjny landing dla pilotażowej pracy 1:1 z traderami.
-- Aktywna strona: `index.html`, `assets/styles.css`, `assets/app.js`.
+- Aktywna strona: `index.html`, `privacy.html`, `assets/styles.css`, `assets/privacy.css`, `assets/app.js`.
 - Testy kontraktowe: `tests/site.spec.mjs`.
-- Ostatni pełny wynik: **29/29 PASS**, brak poziomego overflow i błędów konsoli na szerokościach 320, 375, 390, 430, 768, 1024, 1280 i 1440 px.
+- Ostatni pełny wynik: **35/35 PASS**, brak poziomego overflow i błędów konsoli na szerokościach 320, 375, 390, 430, 768, 1024, 1280 i 1440 px.
 - Typografia jest scentralizowana: Inter Tight dla nagłówków i mocnych wartości, Inter dla tekstu i interfejsu.
 - FAQ zostało usunięte razem z martwym HTML-em, CSS-em i JavaScriptem.
-- Sekcja `#dowod` ma trzy obszary `copy`, `evidence`, `risk`: dwie kolumny od 1024 px, jedną do 1023 px, statyczną grafikę case study i dokładnie jeden trigger modala na certyfikatach.
+- Sekcja `#dowod` ma bezpośrednią kolejność mobile-first: `art`, `copy`, `testimonial`, `evidence`, `risk`. Od 1024 px używa obszarów `copy | art`, `testimonial | art`, `risk | evidence`.
+- Trzy wypłaty Kamila animują się od zera przy każdym wejściu `.evidence-panel`; reduced motion pokazuje wartości finalne.
+- `privacy.html` jest roboczą informacją z dziewięcioma jawnymi TODO, Tally DPA i `noindex, nofollow`.
+- Lokalne repozytorium Git istnieje na `main`. GitHub Pages i aktualizacja Tally pozostają etapem publikacyjnym.
+- Status: **Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.**
 - Sekcja „Sedno problemu” zachowuje sześć kart, sześć węzłów, sześć dynamicznych łączników, orbitę, złoty łuk, film i obsługę reduced motion.
 - Mobilny Lighthouse Performance zmienił się w zapisanych pomiarach z 97 na 76. To sygnał do kontrolowanego ponownego pomiaru, nie dowód regresji kodu.
 
@@ -44,7 +48,9 @@ Calendly nie może być linkowane bezpośrednio z landingu. Kontakt: `pawel.kulp
 - Kamil jest jedynym obecnie udokumentowanym przypadkiem. Certyfikaty wypłat są dowodem głównym, grafika case study materiałem dodatkowym, a rezultat nie jest obietnicą.
 - Modal w `#dowod` wolno otwierać wyłącznie z `.certificate-zoom`; grafika `.case-art-card` pozostaje statyczna.
 - Hipnoza może być opisana jako jedno z narzędzi. Nie przedstawiaj jej jako leczenia, obowiązkowej metody ani gwarancji rezultatu.
-- Brakuje prawdziwego cytatu Kamila i adresu polityki prywatności. Oba elementy pozostają niewyrenderowane.
+- Opinia Kamila jest opublikowana wraz z jawną informacją o zgodzie.
+- Stopka prowadzi względnym linkiem `privacy.html`. Dokument pozostaje roboczy i ma dziewięć blokad przed produkcyjnym uruchomieniem.
+- W formularzu Tally musi pojawić się zatwierdzona informacja o celu przetwarzania i absolutny link do opublikowanego `privacy.html`.
 - Limit pięciu osób występuje dokładnie dwa razy: w parametrach pilotażu i w kapsule końcowego CTA.
 - Wszystkie widoczne CTA prowadzą do Tally.
 - Zachowaj dokładnie pięć głównych sekcji i jeden H1.
