@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-07-27",
+  "page": "http://127.0.0.1:8000/?typography=final",
+  "units": "px",
+  "invariants": {
+    "horizontalOverflow": 0,
+    "consoleErrors": 0,
+    "svgFontSize": 24,
+    "svgGeometryChanged": false,
+    "htmlChanged": false,
+    "applicationJavaScriptChanged": false
+  },
+  "breakpoints": [
+    {
+      "width": 320,
+      "h1": { "fontSize": 34, "lines": 6 },
+      "h2": { "fontSize": 28, "historyLines": 5, "sednoLines": 4, "caseLines": 4, "pilotLines": 5 },
+      "h3": 20,
+      "loopCardH3": 20,
+      "h4": 17,
+      "finalCta": { "fontSize": 32, "lines": 3 },
+      "lead": 17,
+      "body": 16,
+      "label": 11,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 375,
+      "h1": { "fontSize": 38, "lines": 5 },
+      "h2": { "fontSize": 30, "historyLines": 5, "sednoLines": 3, "caseLines": 4, "pilotLines": 4 },
+      "h3": 20,
+      "loopCardH3": 20,
+      "h4": 17,
+      "finalCta": { "fontSize": 32, "lines": 2 },
+      "lead": 17,
+      "body": 16,
+      "label": 11,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 390,
+      "h1": { "fontSize": 38, "lines": 5 },
+      "h2": { "fontSize": 30, "historyLines": 5, "sednoLines": 3, "caseLines": 4, "pilotLines": 4 },
+      "h3": 20,
+      "loopCardH3": 20,
+      "h4": 17,
+      "finalCta": { "fontSize": 32, "lines": 2 },
+      "lead": 17,
+      "body": 16,
+      "label": 11,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 430,
+      "h1": { "fontSize": 38, "lines": 5 },
+      "h2": { "fontSize": 30, "historyLines": 4, "sednoLines": 3, "caseLines": 3, "pilotLines": 4 },
+      "h3": 20,
+      "loopCardH3": 20,
+      "h4": 17,
+      "finalCta": { "fontSize": 32, "lines": 2 },
+      "lead": 17,
+      "body": 16,
+      "label": 11,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 768,
+      "h1": { "fontSize": 50.048, "lines": 4 },
+      "h2": { "fontSize": 36.256, "historyLines": 3, "sednoLines": 2, "caseLines": 2, "pilotLines": 2 },
+      "h3": 21.088,
+      "loopCardH3": 21,
+      "h4": 17.92,
+      "finalCta": { "fontSize": 36.32, "lines": 2 },
+      "lead": 17.984,
+      "body": 17,
+      "label": 12,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 1024,
+      "h1": { "fontSize": 59.264, "lines": 5 },
+      "h2": { "fontSize": 40.608, "historyLines": 4, "sednoLines": 2, "caseLines": 2, "pilotLines": 4 },
+      "h3": 21.984,
+      "loopCardH3": 21,
+      "h4": 18.56,
+      "finalCta": { "fontSize": 40.16, "lines": 2 },
+      "lead": 18.752,
+      "body": 17,
+      "label": 12,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 1280,
+      "h1": { "fontSize": 68, "lines": 5 },
+      "h2": { "fontSize": 44, "historyLines": 3, "sednoLines": 2, "caseLines": 4, "pilotLines": 3 },
+      "h3": 22.88,
+      "loopCardH3": 21,
+      "h4": 19,
+      "finalCta": { "fontSize": 44, "lines": 2 },
+      "lead": 19.52,
+      "body": 17,
+      "label": 12,
+      "button": 15,
+      "microcopy": 13
+    },
+    {
+      "width": 1440,
+      "h1": { "fontSize": 68, "lines": 5 },
+      "h2": { "fontSize": 44, "historyLines": 3, "sednoLines": 2, "caseLines": 4, "pilotLines": 3 },
+      "h3": 23.44,
+      "loopCardH3": 21,
+      "h4": 19,
+      "finalCta": { "fontSize": 46.4, "lines": 2 },
+      "lead": 20,
+      "body": 17,
+      "label": 12,
+      "button": 15,
+      "microcopy": 13
+    }
+  ],
+  "fontRoles": {
+    "headingsAndStrongValues": {
+      "family": "Inter Tight",
+      "weights": [700, 800, 900]
+    },
+    "bodyAndInterface": {
+      "family": "Inter",
+      "weights": [400, 500, 600],
+      "maximumWeight": 600
+    }
+  },
+  "tracking": {
+    "h1Desktop": "-0.045em",
+    "h1Mobile": "-0.035em",
+    "h2": "-0.035em",
+    "h3": "-0.02em",
+    "finalCta": "-0.04em",
+    "labelsDesktop": "0.1em",
+    "labelsMobile": "0.08em"
+  },
+  "lineHeight": {
+    "h1Desktop": 1.02,
+    "h1Tablet": 1.04,
+    "h1Mobile": 1.06,
+    "h2": 1.08,
+    "h3": 1.2,
+    "h4": 1.3,
+    "finalCta": 1.05,
+    "lead": 1.55,
+    "body": 1.65
+  }
+}

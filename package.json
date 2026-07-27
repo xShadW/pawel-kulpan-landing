@@ -1,0 +1,15 @@
+{
+  "name": "pawel-kulpan-decision-dossier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node scripts/capture.mjs",
+    "lighthouse:desktop": "lighthouse http://127.0.0.1:8000 --quiet --preset=desktop --chrome-path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --chrome-flags='--headless' --output=html --output=json --output-path=reports/lighthouse/desktop",
+    "lighthouse:mobile": "lighthouse http://127.0.0.1:8000 --quiet --chrome-path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --chrome-flags='--headless' --output=html --output=json --output-path=reports/lighthouse/mobile",
+    "test": "node --test tests/site.spec.mjs",
+    "test:site": "node --test tests/site.spec.mjs"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.4.1"
+  }
+}
