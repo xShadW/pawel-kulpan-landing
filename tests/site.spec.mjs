@@ -566,6 +566,7 @@ test("opens proof modal and Escape closes it while restoring focus", async (t) =
 test("case study follows the approved responsive grid contract", async (t) => {
   t.after(() => context.close());
   const widths = [1055, 1024, 980, 768, 430, 390, 320];
+  await page.emulateMedia({ reducedMotion: "reduce" });
 
   for (const width of widths) {
     consoleErrors = [];
