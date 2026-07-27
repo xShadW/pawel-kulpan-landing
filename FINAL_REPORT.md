@@ -4,7 +4,7 @@
 
 **Status: Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.**
 
-Lokalny release candidate jest technicznie GREEN. GitHub Pages i informacja w formularzu Tally są kolejnym etapem publikacyjnym. Dziewięć jawnych braków obowiązku informacyjnego pozostaje blokadą produkcyjnego startu.
+Implementacja lokalna, publiczne repozytorium, GitHub Pages i formularz Tally są technicznie zweryfikowane. Dziewięć jawnych braków obowiązku informacyjnego pozostaje blokadą produkcyjnego startu.
 
 ### Wynik techniczny
 
@@ -17,6 +17,16 @@ Lokalny release candidate jest technicznie GREEN. GitHub Pages i informacja w fo
 - Stare formaty `$620`, `$1,917`, `$4,276`: 0.
 - Nieprawidłowe sformułowanie o jednym koncie 50k: 0.
 - Widoczne TODO prywatności: dokładnie **9**.
+
+### Publikacja i Tally
+
+- Repozytorium publiczne: `https://github.com/xShadW/pawel-kulpan-landing`.
+- GitHub Pages: `https://xshadw.github.io/pawel-kulpan-landing/`.
+- Privacy online: `https://xshadw.github.io/pawel-kulpan-landing/privacy.html`.
+- Obie strony odpowiadają kodem HTTP 200 i zachowują `noindex, nofollow`.
+- W publicznym formularzu `https://tally.so/r/obv7zX` informacja o celu znajduje się przed Submit.
+- Link o tekście `Robocza informacja o prywatności` prowadzi do opublikowanego `privacy.html`.
+- Kontrola online potwierdziła brak błędów konsoli, jeden trigger certyfikatów, Escape z powrotem fokusu oraz ponowne naliczanie wypłat.
 
 ### Wdrożony zakres
 
@@ -52,8 +62,7 @@ Strony nie wolno opisywać jako gotowej produkcyjnie, dopóki:
 
 1. dziewięć TODO w `privacy.html` nie zostanie uzupełnionych i zweryfikowanych;
 2. pełna treść obowiązku informacyjnego z art. 13 RODO nie zostanie sprawdzona prawnie;
-3. informacja o celu przetwarzania i działający link nie zostaną potwierdzone w formularzu Tally;
-4. `noindex, nofollow` nie zostanie świadomie usunięte po zatwierdzeniu.
+3. `noindex, nofollow` nie zostanie świadomie usunięte po zatwierdzeniu.
 
 ## Najnowszy wynik — sekcja case study
 

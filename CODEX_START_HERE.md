@@ -21,7 +21,8 @@ Pracuj w tym folderze. Nie używaj plików z `archive/` ani `strona-pawel-kulpan
 - Sekcja `#dowod` ma bezpośrednią kolejność mobile-first: `art`, `copy`, `testimonial`, `evidence`, `risk`. Od 1024 px używa obszarów `copy | art`, `testimonial | art`, `risk | evidence`.
 - Trzy wypłaty Kamila animują się od zera przy każdym wejściu `.evidence-panel`; reduced motion pokazuje wartości finalne.
 - `privacy.html` jest roboczą informacją z dziewięcioma jawnymi TODO, Tally DPA i `noindex, nofollow`.
-- Lokalne repozytorium Git istnieje na `main`. GitHub Pages i aktualizacja Tally pozostają etapem publikacyjnym.
+- Publiczne repozytorium `https://github.com/xShadW/pawel-kulpan-landing` publikuje `main` przez GitHub Pages pod adresem `https://xshadw.github.io/pawel-kulpan-landing/`.
+- Formularz Tally zawiera opublikowaną informację o celu przetwarzania oraz link do `https://xshadw.github.io/pawel-kulpan-landing/privacy.html`.
 - Status: **Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.**
 - Sekcja „Sedno problemu” zachowuje sześć kart, sześć węzłów, sześć dynamicznych łączników, orbitę, złoty łuk, film i obsługę reduced motion.
 - Mobilny Lighthouse Performance zmienił się w zapisanych pomiarach z 97 na 76. To sygnał do kontrolowanego ponownego pomiaru, nie dowód regresji kodu.
@@ -50,7 +51,7 @@ Calendly nie może być linkowane bezpośrednio z landingu. Kontakt: `pawel.kulp
 - Hipnoza może być opisana jako jedno z narzędzi. Nie przedstawiaj jej jako leczenia, obowiązkowej metody ani gwarancji rezultatu.
 - Opinia Kamila jest opublikowana wraz z jawną informacją o zgodzie.
 - Stopka prowadzi względnym linkiem `privacy.html`. Dokument pozostaje roboczy i ma dziewięć blokad przed produkcyjnym uruchomieniem.
-- W formularzu Tally musi pojawić się zatwierdzona informacja o celu przetwarzania i absolutny link do opublikowanego `privacy.html`.
+- W formularzu Tally jest zatwierdzona informacja o celu przetwarzania i absolutny link do opublikowanego `privacy.html`. Nie usuwaj ich bez nowej decyzji Pawła.
 - Limit pięciu osób występuje dokładnie dwa razy: w parametrach pilotażu i w kapsule końcowego CTA.
 - Wszystkie widoczne CTA prowadzą do Tally.
 - Zachowaj dokładnie pięć głównych sekcji i jeden H1.

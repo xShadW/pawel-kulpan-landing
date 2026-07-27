@@ -237,7 +237,9 @@ Ograniczyć dekoracje i zachować duże strefy oddechu. Czerwone światło ma po
 - `index.html` i `privacy.html` mają `noindex, nofollow`.
 - Dokument ma widoczny status roboczy, datę, potwierdzony opis Tally i Google Fonts oraz linki do Tally GDPR, Privacy Notice, DPA, Google Fonts FAQ, art. 13 RODO i UODO.
 - Widocznych jest dokładnie dziewięć zatwierdzonych TODO. Są one blokadą gotowości produkcyjnej, nie błędem technicznym testu.
-- Informacja o celu i absolutny link do privacy w formularzu Tally pozostają zadaniem zewnętrznym po uruchomieniu GitHub Pages.
+- W formularzu Tally `obv7zX` dodano przed przyciskiem Submit zatwierdzoną informację o celu przetwarzania.
+- Tekst `Robocza informacja o prywatności` prowadzi do `https://xshadw.github.io/pawel-kulpan-landing/privacy.html`.
+- Zmianę opublikowano i potwierdzono bezpośrednio w publicznym formularzu `https://tally.so/r/obv7zX`.
 
 ### Kontrola wizualna
 
@@ -251,5 +253,10 @@ Ograniczyć dekoracje i zachować duże strefy oddechu. Czerwone światło ma po
 ### Stan publikacji
 
 - Lokalna implementacja jest technicznie GREEN.
-- Utworzenie `xShadW/pawel-kulpan-landing`, push `main`, GitHub Pages i aktualizacja Tally są następnym, zewnętrznym etapem.
+- Publiczne repozytorium: `https://github.com/xShadW/pawel-kulpan-landing`.
+- GitHub Pages jest aktywne z gałęzi `main` i katalogu `/`: `https://xshadw.github.io/pawel-kulpan-landing/`.
+- `index.html` oraz `privacy.html` odpowiadają kodem HTTP 200; względne linki działają w podkatalogu repozytorium.
+- Wersja online zachowuje `noindex, nofollow`, dokładnie dziewięć TODO privacy i jeden trigger modala.
+- Kontrola przeglądarkowa potwierdziła brak błędów konsoli, Escape z powrotem fokusu oraz reset i ponowne naliczanie trzech kwot.
+- Publiczny formularz Tally zawiera opublikowaną informację o celu i działający absolutny link do `privacy.html`.
 - Status: `Publiczny podgląd techniczny. Niegotowe do produkcyjnego uruchomienia.`

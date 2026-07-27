@@ -7,7 +7,7 @@ Ten dokument jest warstwą pogłębioną. Nowy Codex najpierw czyta w całości 
 
 ## Stan projektu
 
-Aktywna wersja to statyczny, pięciosekcyjny landing bez frameworka. Ostatnia korekta wdrożyła zatwierdzone copy, mobile-first historię Kamila, opinię, liczniki wypłat i roboczą informację o prywatności. Lokalna implementacja jest GREEN, a publikacja GitHub Pages i aktualizacja Tally pozostają kolejnym etapem.
+Aktywna wersja to statyczny, pięciosekcyjny landing bez frameworka. Ostatnia korekta wdrożyła zatwierdzone copy, mobile-first historię Kamila, opinię, liczniki wypłat i roboczą informację o prywatności. Lokalna implementacja jest GREEN, publiczne repozytorium publikuje `main` przez GitHub Pages, a zatwierdzona informacja privacy jest opublikowana w formularzu Tally.
 
 Ostatni zweryfikowany kontrakt:
 
@@ -399,11 +399,11 @@ Pełna historia: `WORKLOG.md`.
 
 1. **Mobile Lighthouse Performance:** zapisany spadek z 97 do 76 nie był kontrolowanym testem A/B. Przed wnioskiem o regresji trzeba wykonać powtarzalny pomiar w tych samych warunkach.
 2. **Jeden case study:** dowód pozostaje ograniczony do Kamila. Nie wolno generalizować rezultatu.
-3. **Prywatność:** dokument jest roboczy. Dziewięć TODO, weryfikacja prawna i informacja w Tally blokują produkcyjny start.
+3. **Prywatność:** dokument jest roboczy. Dziewięć TODO i weryfikacja prawna blokują produkcyjny start. Informacja o celu i link privacy są już opublikowane w Tally.
 4. **Układ 1055 px:** zatwierdzone obszary grida pozostawiają dużą strefę pod grafiką, gdy długa historia i opinia zajmują dwa lewe rzędy. Nie maskuj tego pozycjonowaniem absolutnym.
 5. **Cena pilotażu:** aktywne copy mówi, że współpraca jest płatna, a cena i warunki są omawiane podczas rozmowy. Nie dopisuj kwoty bez decyzji Pawła.
 6. **Zależność fontów od sieci:** aktywna strona ładuje Inter Tight i Inter z Google Fonts. Lokalne pliki fontów znajdują się w `assets/`, ale nie są aktywnym źródłem fontów.
-7. **Publikacja:** lokalne Git istnieje na `main`; repo GitHub, Pages i zmiana Tally muszą zostać zweryfikowane oddzielnie.
+7. **Publikacja:** `https://github.com/xShadW/pawel-kulpan-landing` publikuje `main` pod `https://xshadw.github.io/pawel-kulpan-landing/`; publiczny formularz `obv7zX` ma zweryfikowaną informację privacy przed Submit.
 
 ## Procedura zmian copy
 
