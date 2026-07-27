@@ -79,6 +79,13 @@ async function textOf(selector) {
   return normalizeText(await page.locator(selector).innerText());
 }
 
+async function payoutCounterTexts() {
+  return page
+    .locator("[data-payout-counter]")
+    .allInnerTexts()
+    .then((values) => values.map(normalizeText));
+}
+
 before(async () => {
   server = createServer(async (request, response) => {
     const requestPath = new URL(request.url, "http://localhost").pathname;
@@ -640,6 +647,83 @@ test("case study follows the approved responsive grid contract", async (t) => {
       );
     }
   }
+});
+
+test("replays payout counters after every real evidence-panel re-entry", async (t) => {
+  t.after(() => context.close());
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+
+  const panel = page.locator("#dowod .evidence-panel");
+  const zeroValues = ["0 USD", "0 USD", "0 USD"];
+  const finalValues = ["620 USD", "1 917 USD", "4 276 USD"];
+
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll("[data-payout-counter]")]
+        .every((node) => node.textContent.replace(/\s+/gu, " ").trim() === "0 USD"),
+    undefined,
+    { timeout: 2500 },
+  );
+  assert.deepEqual(await payoutCounterTexts(), zeroValues);
+
+  await panel.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const text = document.querySelector("[data-payout-counter]")?.textContent ?? "";
+    const value = Number.parseInt(text.replace(/\D/gu, ""), 10);
+    return value > 0 && value < 620;
+  });
+  await page.waitForFunction(
+    () => {
+      const values = [...document.querySelectorAll("[data-payout-counter]")]
+        .map((node) => node.textContent.replace(/\s+/gu, " ").trim());
+      return JSON.stringify(values) === JSON.stringify(["620 USD", "1 917 USD", "4 276 USD"]);
+    },
+    undefined,
+    { timeout: 3000 },
+  );
+  assert.deepEqual(await payoutCounterTexts(), finalValues);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll("[data-payout-counter]")]
+      .every((node) => node.textContent.replace(/\s+/gu, " ").trim() === "0 USD"),
+  );
+  assert.deepEqual(await payoutCounterTexts(), zeroValues);
+
+  await panel.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const text = document.querySelector("[data-payout-counter]")?.textContent ?? "";
+    const value = Number.parseInt(text.replace(/\D/gu, ""), 10);
+    return value > 0 && value < 620;
+  });
+  await page.waitForFunction(
+    () => {
+      const values = [...document.querySelectorAll("[data-payout-counter]")]
+        .map((node) => node.textContent.replace(/\s+/gu, " ").trim());
+      return JSON.stringify(values) === JSON.stringify(["620 USD", "1 917 USD", "4 276 USD"]);
+    },
+    undefined,
+    { timeout: 3000 },
+  );
+  assert.deepEqual(await payoutCounterTexts(), finalValues);
+  assert.deepEqual(consoleErrors, []);
+});
+
+test("keeps payout counters final and static with reduced motion", async (t) => {
+  t.after(() => context.close());
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+
+  const finalValues = ["620 USD", "1 917 USD", "4 276 USD"];
+  assert.deepEqual(await payoutCounterTexts(), finalValues);
+  await page.locator("#dowod .evidence-panel").scrollIntoViewIfNeeded();
+  assert.deepEqual(await payoutCounterTexts(), finalValues);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  assert.deepEqual(await payoutCounterTexts(), finalValues);
+  assert.deepEqual(consoleErrors, []);
 });
 
 test("respects reduced motion in both the orbit and mechanism video", async (t) => {
